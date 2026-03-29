@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Implementando o ChartJs</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body style="display: flex; margin: 5%; padding: 5%;">
+    <div>
+      <canvas
+        id="myChart"
+        style="position: relative; height: 30vh; width: 30vw"
+      ></canvas>
+    </div>
+    <div>
+      <canvas
+        id="myChart2"
+        style="position: relative; height: 30vh; width: 30vw"
+      ></canvas>
+    </div>
+    <div>
+      <canvas
+        id="myChart3"
+        style="position: relative; height: 20vh; width: 20vw"
+      ></canvas>
+    </div>
+  </body>
+
+  <script>
+    /* SETUP CHART */
+    const labels = [
+      /* Vetor das labels */ "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+    ];
+
+    const data = {
+      labels: labels,
+      datasets: [
+        {
+          label: "My First dataset" /* O que significa a linha ou barra */,
+          backgroundColor: "rgb(255,99,132)",
+          borderColor: "rgb(255,99,132)",
+          data: [0, 10, 5, 2, 20, 30, 45] /* dados daquela linha */,
+        },
+      ],
+    };
+
+    const data2 = {
+      labels: labels,
+      datasets: [
+        {
+          label: "My First Dataset",
+          backgroundColor: [
+          "rgb(255, 99, 132)",
+          "rgb(54, 162, 235)",
+          "rgb(255, 205, 86)",
+          "rgb(224, 208, 63)",
+          "rgb(146, 224, 63)",
+          "rgb(214, 224, 63)",
+          "rgb(224, 188, 63)",
+          ],
+          hoverOffset: 4,
+          data: [5, 10, 5, 5, 15, 10],
+        },
+      ],
+    };
+
+    const config = {
+      type: "line" /* Tipo de gráfico */,
+      data: data /* Passa o dataset */,
+      options: {},
+    };
+
+    const config2 = {
+      type: "bar" /* Tipo de gráfico */,
+      data: data /* Passa o dataset */,
+      options: {},
+    };
+
+    const config3 = {
+      type: "doughnut",
+      data: data2,
+      options: {},
+    };
+  </script>
+
+  <script>
+    /* Renderização do Gráfico*/
+    const myChart = new Chart(
+      document.getElementById(
+        "myChart",
+      ) /* Plota o grafico no elemento com id (canvas) */,
+      config /* Passa as configs do grafico */,
+    );
+    const myChart2 = new Chart(
+      document.getElementById(
+        "myChart2",
+      ) /* Plota o grafico no elemento com id (canvas) */,
+      config2 /* Passa as configs do grafico */,
+    );
+    const myChart3 = new Chart(
+      document.getElementById(
+        "myChart3",
+      ) /* Plota o grafico no elemento com id (canvas) */,
+      config3 /* Passa as configs do grafico */,
+    );
+  </script>
+</html>
